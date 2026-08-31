@@ -193,7 +193,7 @@ class MhddosManager:
     # ------------------------------------------------------------------ #
 
     def _format_start_args(self, json_data: dict) -> list:
-        return [
+        args = [
             str(json_data.get("Method", "")),
             str(json_data.get("Target URL", "")),
             str(json_data.get("Type", "")),
@@ -202,6 +202,14 @@ class MhddosManager:
             str(json_data.get("RPC", "")),
             str(json_data.get("Duration (seconds)", "")),
         ]
+        # start.py reads an optional cookie at argv[8] (when no DEBUG flag is
+        # present). Only append it when a non-empty cookie is configured — an
+        # empty string would still occupy argv[8] and set an empty cookie, so
+        # keep the argument optional.
+        cookie = str(json_data.get("Cookie", "") or "")
+        if cookie:
+            args.append(cookie)
+        return args
 
     def _launch_main_process(self, args: List[str]) -> bool:
         try:

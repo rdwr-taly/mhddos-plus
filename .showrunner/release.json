@@ -1,8 +1,8 @@
 {
-  "image": "razor29/mhddos-plus:v2.1.2-sr3",
-  "version": "v2.1.2-sr3",
+  "image": "razor29/mhddos-plus:v2.1.3-sr3",
+  "version": "v2.1.3-sr3",
   "is_latest": false,
-  "released_at": "2026-07-08T08:24:06Z",
+  "released_at": "2026-08-31T00:00:00Z",
   "commit": "992e60e859501130c80a280c5f9d33e7219bd8ef",
-  "changelog": ""
+  "changelog": "R3: forward per-phase Cookie to start.py (argv[8]); R4: drop duplicate sdk_config_template key"
 }
